@@ -1,3 +1,4 @@
+using BankDash.Application.Common.Interfaces;
 using BankDash.Domain.Entities;
 using BankDash.Domain.Enums;
 using BankDash.Domain.Interfaces;
@@ -14,6 +15,7 @@ public static class IdentitySeeder
         using var scope = services.CreateScope();
         var userRepo = scope.ServiceProvider.GetRequiredService<IUserRepository>();
         var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
         var logger = scope.ServiceProvider.GetRequiredService<ILogger<ApplicationUser>>();
 
@@ -21,7 +23,7 @@ public static class IdentitySeeder
         if (await userRepo.ExistsByEmailAsync(adminEmail))
             return;
 
-        var passwordHash = BCrypt.Net.BCrypt.HashPassword(config["Seed:AdminPassword"] ?? "Admin@123!");
+        var passwordHash = hasher.Hash(config["Seed:AdminPassword"] ?? "Admin@123!");
         var admin = User.Create(adminEmail, "Admin", "BankDash", passwordHash, UserRole.Admin);
         await userRepo.AddAsync(admin);
         await uow.SaveChangesAsync();

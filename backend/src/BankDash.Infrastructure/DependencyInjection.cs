@@ -1,5 +1,6 @@
 using BankDash.Application.Common.Interfaces;
 using BankDash.Domain.Interfaces;
+using BankDash.Infrastructure.Services;
 using BankDash.Infrastructure.Identity;
 using BankDash.Infrastructure.Persistence;
 using BankDash.Infrastructure.Persistence.Repositories;
@@ -29,6 +30,7 @@ public static class DependencyInjection
         services.AddScoped<IActivityLogRepository, ActivityLogRepository>();
         services.AddScoped<IJwtService, JwtService>();
         services.AddScoped<ICurrentUserService, CurrentUserService>();
+        services.AddScoped<IPasswordHasher, PasswordHasher>();
         services.AddHttpContextAccessor();
 
         return services;
