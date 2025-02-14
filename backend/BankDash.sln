@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{7A4B6FB0-80A6-4575-A007-2508711E2238}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankDash.Domain", "src\BankDash.Domain\BankDash.Domain.csproj", "{5F9E75A9-2154-4C5B-8BBB-6464C3D8B792}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankDash.Application", "src\BankDash.Application\BankDash.Application.csproj", "{152164D3-95F9-415A-9F7F-860909D1178B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankDash.Infrastructure", "src\BankDash.Infrastructure\BankDash.Infrastructure.csproj", "{9C1974B9-4343-4222-8ED9-2183450C5876}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankDash.API", "src\BankDash.API\BankDash.API.csproj", "{7FCD61F4-C974-44ED-B178-C0AAB09DEBB8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D69F3FE8-84DE-401F-B8DA-120CCC32AA04}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankDash.UnitTests", "tests\BankDash.UnitTests\BankDash.UnitTests.csproj", "{33C9E017-AB2C-4A1C-AEB1-1C27B3CFA495}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankDash.IntegrationTests", "tests\BankDash.IntegrationTests\BankDash.IntegrationTests.csproj", "{4544DA35-66CE-4AFF-9AF1-32CE65849387}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5F9E75A9-2154-4C5B-8BBB-6464C3D8B792}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F9E75A9-2154-4C5B-8BBB-6464C3D8B792}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F9E75A9-2154-4C5B-8BBB-6464C3D8B792}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F9E75A9-2154-4C5B-8BBB-6464C3D8B792}.Release|Any CPU.Build.0 = Release|Any CPU
+		{152164D3-95F9-415A-9F7F-860909D1178B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{152164D3-95F9-415A-9F7F-860909D1178B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{152164D3-95F9-415A-9F7F-860909D1178B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{152164D3-95F9-415A-9F7F-860909D1178B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C1974B9-4343-4222-8ED9-2183450C5876}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C1974B9-4343-4222-8ED9-2183450C5876}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C1974B9-4343-4222-8ED9-2183450C5876}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C1974B9-4343-4222-8ED9-2183450C5876}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7FCD61F4-C974-44ED-B178-C0AAB09DEBB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FCD61F4-C974-44ED-B178-C0AAB09DEBB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FCD61F4-C974-44ED-B178-C0AAB09DEBB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FCD61F4-C974-44ED-B178-C0AAB09DEBB8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33C9E017-AB2C-4A1C-AEB1-1C27B3CFA495}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33C9E017-AB2C-4A1C-AEB1-1C27B3CFA495}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33C9E017-AB2C-4A1C-AEB1-1C27B3CFA495}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33C9E017-AB2C-4A1C-AEB1-1C27B3CFA495}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4544DA35-66CE-4AFF-9AF1-32CE65849387}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4544DA35-66CE-4AFF-9AF1-32CE65849387}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4544DA35-66CE-4AFF-9AF1-32CE65849387}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4544DA35-66CE-4AFF-9AF1-32CE65849387}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5F9E75A9-2154-4C5B-8BBB-6464C3D8B792} = {7A4B6FB0-80A6-4575-A007-2508711E2238}
+		{152164D3-95F9-415A-9F7F-860909D1178B} = {7A4B6FB0-80A6-4575-A007-2508711E2238}
+		{9C1974B9-4343-4222-8ED9-2183450C5876} = {7A4B6FB0-80A6-4575-A007-2508711E2238}
+		{7FCD61F4-C974-44ED-B178-C0AAB09DEBB8} = {7A4B6FB0-80A6-4575-A007-2508711E2238}
+		{33C9E017-AB2C-4A1C-AEB1-1C27B3CFA495} = {D69F3FE8-84DE-401F-B8DA-120CCC32AA04}
+		{4544DA35-66CE-4AFF-9AF1-32CE65849387} = {D69F3FE8-84DE-401F-B8DA-120CCC32AA04}
+	EndGlobalSection
+EndGlobal
