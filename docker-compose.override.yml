@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ./backend
+      target: build
+    command: dotnet watch run --project src/BankDash.API/BankDash.API.csproj
+    volumes:
+      - ./backend:/src
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  frontend:
+    build:
+      context: ./frontend
+      target: build
+    command: npm run dev -- --host 0.0.0.0
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
