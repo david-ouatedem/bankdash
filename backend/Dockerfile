@@ -14,13 +14,17 @@ RUN dotnet restore
 COPY . .
 RUN dotnet publish src/BankDash.API/BankDash.API.csproj -c Release -o /app/publish --no-restore
 
-# Stage 2: migrate helper (used only for migration job in compose)
+# Stage 2: migrate — pre-builds into bin/ so dotnet-ef --no-build works at runtime
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS migrate
 WORKDIR /src
 COPY --from=build /src .
-RUN dotnet tool install --global dotnet-ef
+RUN dotnet tool install --global dotnet-ef && \
+    dotnet build src/BankDash.API/BankDash.API.csproj -c Release --no-restore
 ENV PATH="$PATH:/root/.dotnet/tools"
-WORKDIR /src/src/BankDash.API
+ENTRYPOINT ["dotnet-ef", "database", "update", \
+    "--project", "src/BankDash.Infrastructure", \
+    "--startup-project", "src/BankDash.API", \
+    "--no-build"]
 
 # Stage 3: runtime
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime

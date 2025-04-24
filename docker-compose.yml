@@ -18,14 +18,7 @@ services:
   migrate:
     build:
       context: ./backend
-      target: build
-    command: >
-      sh -c "
-        dotnet tool install --global dotnet-ef &&
-        export PATH=\"$$PATH:/root/.dotnet/tools\" &&
-        cd src/BankDash.API &&
-        dotnet ef database update --no-build
-      "
+      target: migrate
     environment:
       ConnectionStrings__DefaultConnection: >
         Host=db;Port=5432;Database=bankdash;Username=bankdash;Password=${DB_PASSWORD:-bankdash_dev}
