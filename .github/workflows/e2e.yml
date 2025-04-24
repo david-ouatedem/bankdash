@@ -14,10 +14,10 @@ jobs:
 
       - name: Create .env
         run: |
-          echo "DB_PASSWORD=bankdash_ci" >> .env
-          echo "JWT_KEY=ci_jwt_key_32_chars_minimum_length" >> .env
-          echo "SEED_ADMIN_EMAIL=admin@bankdash.com" >> .env
-          echo "SEED_ADMIN_PASSWORD=Admin@123!" >> .env
+          echo "DB_PASSWORD=${{ secrets.DB_PASSWORD }}" >> .env
+          echo "JWT_KEY=${{ secrets.JWT_KEY }}" >> .env
+          echo "SEED_ADMIN_EMAIL=${{ secrets.SEED_ADMIN_EMAIL }}" >> .env
+          echo "SEED_ADMIN_PASSWORD=${{ secrets.SEED_ADMIN_PASSWORD }}" >> .env
 
       - name: Build and start stack
         run: docker compose up -d --build
@@ -49,8 +49,8 @@ jobs:
           browser: chrome
           config: baseUrl=http://localhost:80
         env:
-          CYPRESS_ADMIN_EMAIL: admin@bankdash.com
-          CYPRESS_ADMIN_PASSWORD: Admin@123!
+          CYPRESS_ADMIN_EMAIL: ${{ secrets.SEED_ADMIN_EMAIL }}
+          CYPRESS_ADMIN_PASSWORD: ${{ secrets.SEED_ADMIN_PASSWORD }}
 
       - name: Upload Cypress artifacts
         uses: actions/upload-artifact@v4
