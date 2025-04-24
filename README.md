@@ -331,13 +331,14 @@ docker exec -i bankdash-db psql -U bankdash bankdash < backup.sql
 
 Go to **Settings → Secrets and variables → Actions** and add:
 
-| Secret | Used by |
-|--------|---------|
-| *(none required for CI build/test)* | — |
-| `DB_PASSWORD` | `e2e.yml` (if not using defaults) |
-| `JWT_KEY` | `e2e.yml` (if not using defaults) |
+| Secret | Required by | Description |
+|--------|-------------|-------------|
+| `DB_PASSWORD` | `e2e.yml` | PostgreSQL password for the CI stack |
+| `JWT_KEY` | `e2e.yml` | JWT signing key (min 32 chars) |
+| `SEED_ADMIN_EMAIL` | `e2e.yml` | Admin account email seeded on first run |
+| `SEED_ADMIN_PASSWORD` | `e2e.yml` | Admin account password seeded on first run |
 
-The `e2e.yml` workflow generates `.env` from hardcoded CI defaults. Override by setting secrets and updating the `Create .env` step.
+All four secrets are **required** — `e2e.yml` will fail if any are missing. `backend-ci.yml` and `frontend-ci.yml` do not need secrets.
 
 ---
 
